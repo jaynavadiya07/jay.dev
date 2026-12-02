@@ -1,6 +1,6 @@
 Jay Navadiya Portfolio
 
-Official developer portfolio for **Jay Navadiya**, branded as **JAY.DEV** (`https://jaynavadiya.com`).
+Official developer portfolio for **Jay Navadiya**, branded as **JAY.DEV** (`https://jaynavadiya.vercel.app`).
 Built with React 18, Vite, React Router DOM, Three.js / React Three Fiber / Drei, Framer Motion, and Lucide React.
 
 ## Brand Palette
@@ -112,7 +112,7 @@ The contact form uses Formspree so no private API keys are exposed in the fronte
 
 - Route-specific `<title>`, `<meta name="description">`, `<link rel="canonical">`, Open Graph, and Twitter tags are managed in `src/components/SEO.jsx` and `index.html`.
 - `Person` JSON-LD structured data is embedded in `index.html`.
-- `public/robots.txt` allows crawling and points to `https://jaynavadiya.com/sitemap.xml`.
+- `public/robots.txt` allows crawling and points to `https://jaynavadiya.vercel.app/sitemap.xml`.
 - `public/sitemap.xml` lists all 7 main pages and the 6 project detail routes.
 - Unknown routes (`404`) automatically set `noindex, follow` so they are not indexed.
 - You can optionally replace `public/og-image.svg` with a `1200x630` PNG/JPG (`public/og-image.jpg`) and update `index.html`.
@@ -146,8 +146,8 @@ git push -u origin main
 
 ## Google Search Console Setup
 
-1. Once `https://jaynavadiya.com` is live over HTTPS, open [Google Search Console](https://search.google.com/search-console).
-2. Add a **Domain** or **URL prefix** property for `https://jaynavadiya.com`.
-3. Verify ownership via the DNS TXT record at your registrar (recommended for Domain property).
-4. Open **Sitemaps** and submit `https://jaynavadiya.com/sitemap.xml`.
-5. Use **URL Inspection** to request indexing for `/` and key pages after updating your personal content.
+1. Once `https://jaynavadiya.vercel.app` is live over HTTPS, open [Google Search Console](https://search.google.com/search-console).
+2. Add a **URL prefix** property for `https://jaynavadiya.vercel.app/`.
+3. Verify ownership using the HTML `<meta name="google-site-verification" ...>` tag already included in `index.html`.
+4. Open **Sitemaps** and submit `https://jaynavadiya.vercel.app/sitemap.xml`.
+5. Use **URL Inspection** to request indexing for `https://jaynavadiya.vercel.app/` and key pages.

@@ -7,7 +7,7 @@
 export const SITE_CONFIG = {
   brand: 'JAY.DEV',
   owner: 'Jay Navadiya',
-  domain: 'https://jaynavadiya.com',
+  domain: 'https://jaynavadiya.vercel.app',
   email: 'jaynavadiya07@gmail.com',
   availabilityText: 'OPEN TO OPPORTUNITIES',
   locationLabel: 'CSE // PORTFOLIO V1',
