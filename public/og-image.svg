@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="orbGlow" cx="78%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#EAAA00" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#3A0F34" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#100D15" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCore" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#F7C948"/>
+      <stop offset="55%" stop-color="#EAAA00"/>
+      <stop offset="100%" stop-color="#3A0F34"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#100D15"/>
+  <rect width="1200" height="630" fill="url(#orbGlow)"/>
+  <g stroke="#39313D" stroke-width="1" opacity="0.55">
+    <line x1="80" y1="90" x2="1120" y2="90"/>
+    <line x1="80" y1="540" x2="1120" y2="540"/>
+  </g>
+  <circle cx="910" cy="315" r="145" fill="url(#orbCore)" opacity="0.92"/>
+  <circle cx="910" cy="315" r="185" fill="none" stroke="#EAAA00" stroke-opacity="0.32" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <text x="80" y="155" fill="#EAAA00" font-family="monospace" font-size="16" letter-spacing="4">01 / JAY.DEV — DEVELOPER PORTFOLIO</text>
+  <text x="80" y="290" fill="#DDE3E8" font-family="sans-serif" font-size="78" font-weight="600" letter-spacing="-2">Jay Navadiya</text>
+  <text x="80" y="365" fill="#EAAA00" font-family="sans-serif" font-size="42" font-weight="500">Computer Science &amp; Engineering</text>
+  <text x="80" y="430" fill="#AAA3AD" font-family="sans-serif" font-size="24">About • Projects • Skills • Resume • Contact</text>
+  <text x="80" y="512" fill="#DDE3E8" font-family="monospace" font-size="18" letter-spacing="2">https://jaynavadiya.com</text>
+</svg>

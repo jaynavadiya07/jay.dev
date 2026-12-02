@@ -1,0 +1,291 @@
+/**
+ * Centralized editable portfolio content for JAY.DEV (Jay Navadiya).
+ * Replace placeholder values below with your real details before publishing.
+ * Do not store private API keys here — use environment variables (.env) for secrets/endpoints.
+ */
+
+export const SITE_CONFIG = {
+  brand: 'JAY.DEV',
+  owner: 'Jay Navadiya',
+  domain: 'https://jaynavadiya.com',
+  email: 'jaynavadiya07@gmail.com',
+  availabilityText: 'OPEN TO OPPORTUNITIES',
+  locationLabel: 'CSE // PORTFOLIO V1',
+  resumeFilePath: '/Jay-Navadiya-Resume.pdf',
+  // Set to true once you place Jay-Navadiya-Resume.pdf inside the /public folder
+  resumeAvailable: false,
+  socials: {
+    github: 'https://github.com/jaynavadiya07',
+    linkedin: 'https://www.linkedin.com/in/jay-navadiya/',
+  },
+}
+
+export const ABOUT_DATA = {
+  introTitle: 'A little about',
+  introAccent: 'the person.',
+  introDescription:
+    'B.Tech 2nd Year Computer Science & Engineering student at CHARUSAT — curious, hands-on, and enthusiastic about building across web, software, and embedded systems.',
+  storyHeading: 'Curious mind,',
+  storyAccent: 'always building.',
+  storyParagraphs: [
+    "I'm Jay Navadiya, currently pursuing my B.Tech (2nd Year) in Computer Science & Engineering at CHARUSAT. I enjoy turning curiosity into working software — whether that's crafting interactive web interfaces, practicing data structures and problem solving, or experimenting with microcontrollers and embedded hardware.",
+    'Right now, I am actively exploring modern full-stack web development, sharpening my core CS foundations, and learning new tools by building real projects. (Portrait photo coming soon!)',
+  ],
+  pillars: [
+    {
+      index: '01',
+      id: 'background',
+      title: 'Education & Background',
+      hint: 'B.Tech 2nd Year — Computer Science & Engineering at CHARUSAT.',
+      details: [
+        'B.Tech in Computer Science & Engineering (2nd Year)',
+        'Charotar University of Science and Technology (CHARUSAT)',
+        'Building strong foundations in C, C++, and Data Structures',
+      ],
+    },
+    {
+      index: '02',
+      id: 'interests',
+      title: 'What I enjoy',
+      hint: 'Exploring full-stack web, creative UI, and embedded systems.',
+      details: [
+        'Modern web development with React, Next.js & TypeScript',
+        'Algorithmic problem solving & clean code architecture',
+        'Hardware tinkering with Arduino, ESP32 & sensors',
+      ],
+    },
+    {
+      index: '03',
+      id: 'journey',
+      title: 'Mindset & Learning',
+      hint: 'Enthusiastic to learn more, experiment, and ship meaningful work.',
+      details: [
+        'Learning by building, breaking, and iterating on projects',
+        'Exploring AI tools, cloud deployment & developer workflows',
+        'Open to collaborations, hackathons, and new challenges',
+      ],
+    },
+  ],
+  focusModes: [
+    {
+      id: 'builder',
+      code: '01',
+      label: 'Product Builder',
+      headline: 'Turning raw ideas into usable web software.',
+      summary: 'Focused on end-to-end execution — from clean UI states and responsive layouts to APIs and deployment.',
+      tags: ['React', 'Vite', 'REST APIs', 'Vercel'],
+    },
+    {
+      id: 'systems',
+      code: '02',
+      label: 'CS Foundations',
+      headline: 'Thinking in data structures, algorithms, and trade-offs.',
+      summary: 'Applying core computer science principles to write predictable, maintainable, and performant code.',
+      tags: ['DSA', 'OOP', 'OS & Networks', 'DBMS'],
+    },
+    {
+      id: 'craft',
+      code: '03',
+      label: 'UI & Motion Craft',
+      headline: 'Interfaces that feel tactile, fast, and intentional.',
+      summary: 'Combining smooth motion choreography, WebGL wireframe visuals, and keyboard-first accessibility.',
+      tags: ['Framer Motion', 'Three.js', 'Accessibility', 'Design Systems'],
+    },
+    {
+      id: 'learner',
+      code: '04',
+      label: 'Curious Explorer',
+      headline: 'Always prototyping with new tools and architectures.',
+      summary: 'Exploring TypeScript, Next.js, system design patterns, and modern developer tooling.',
+      tags: ['TypeScript', 'System Design', 'Cloud', 'Open Source'],
+    },
+  ],
+}
+
+/**
+ * Six reusable project slots.
+ * Fill in title, category, summary, description, technologies, githubUrl, liveUrl, and image when ready.
+ */
+export const PROJECTS_DATA = [
+  {
+    slug: 'project-1',
+    number: '01',
+    category: 'ADD CATEGORY',
+    title: 'Project one title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 01 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '', // e.g. '/projects/project-1.png'
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '', // e.g. 'https://github.com/jaynavadiya07/repo'
+    liveUrl: '', // e.g. 'https://project-demo.vercel.app'
+  },
+  {
+    slug: 'project-2',
+    number: '02',
+    category: 'ADD CATEGORY',
+    title: 'Project two title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 02 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '',
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '',
+    liveUrl: '',
+  },
+  {
+    slug: 'project-3',
+    number: '03',
+    category: 'ADD CATEGORY',
+    title: 'Project three title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 03 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '',
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '',
+    liveUrl: '',
+  },
+  {
+    slug: 'project-4',
+    number: '04',
+    category: 'ADD CATEGORY',
+    title: 'Project four title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 04 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '',
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '',
+    liveUrl: '',
+  },
+  {
+    slug: 'project-5',
+    number: '05',
+    category: 'ADD CATEGORY',
+    title: 'Project five title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 05 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '',
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '',
+    liveUrl: '',
+  },
+  {
+    slug: 'project-6',
+    number: '06',
+    category: 'ADD CATEGORY',
+    title: 'Project six title',
+    summary: 'Write a short project description here.',
+    description:
+      'Replace this summary with the full story of Project 06 — what problem it solves, how you built it, and what you learned.',
+    role: 'Add your role and responsibilities',
+    year: '20XX',
+    image: '',
+    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
+    highlights: [
+      'Key feature or architectural decision #1',
+      'Key feature or measurable outcome #2',
+    ],
+    githubUrl: '',
+    liveUrl: '',
+  },
+]
+
+export const SKILL_GROUPS = [
+  {
+    id: 'programming',
+    number: '01',
+    title: 'Programming & Core CS',
+    subtitle: 'FOUNDATIONS & LOGIC',
+    skills: ['C', 'C++ (Basic)', 'JavaScript', 'TypeScript', 'Data Structures', 'Problem Solving'],
+  },
+  {
+    id: 'web-frontend',
+    number: '02',
+    title: 'Web & Frontend',
+    subtitle: 'UI, MOTION & FRAMEWORKS',
+    skills: ['HTML5', 'CSS3', 'React', 'Next.js', 'Framer Motion', 'Three.js'],
+  },
+  {
+    id: 'backend-data',
+    number: '03',
+    title: 'Backend & Databases',
+    subtitle: 'APIS & STORAGE',
+    skills: ['Node.js', 'Express.js', 'Supabase', 'REST APIs', 'SQL Basics'],
+  },
+  {
+    id: 'hardware',
+    number: '04',
+    title: 'Hardware & Embedded',
+    subtitle: 'IOT & MICROCONTROLLERS',
+    skills: ['Arduino', 'ESP32', 'IR Sensors', 'PID Control', 'Embedded Systems'],
+  },
+  {
+    id: 'tools',
+    number: '05',
+    title: 'Tools & Deployment',
+    subtitle: 'WORKFLOW & PLATFORMS',
+    skills: ['Git', 'GitHub', 'Vercel', 'VS Code', 'AI Tools'],
+  },
+  {
+    id: 'exploring',
+    number: '06',
+    title: 'Currently Exploring',
+    subtitle: '2ND YEAR LEARNING TRACK',
+    skills: ['System Design Basics', 'Full-Stack Architecture', 'Cloud Fundamentals', 'Open Source'],
+  },
+]
+
+export const RESUME_SUMMARY = {
+  profileText:
+    'B.Tech 2nd Year Computer Science & Engineering student at CHARUSAT with a strong interest in web development, core programming, and embedded systems. Resume PDF will be added soon.',
+  cards: [
+    {
+      index: '01',
+      title: 'Education',
+      hint: 'B.Tech in Computer Science & Engineering (2nd Year) — CHARUSAT.',
+    },
+    {
+      index: '02',
+      title: 'Focus Areas',
+      hint: 'Web Development (React, Next.js, Node.js), Data Structures, and Embedded Systems.',
+    },
+    {
+      index: '03',
+      title: 'Highlights',
+      hint: 'Resume PDF & verified project highlights will be updated here soon.',
+    },
+  ],
+}
