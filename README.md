@@ -1,4 +1,4 @@
-# JAY.DEV — Jay Navadiya Portfolio
+Jay Navadiya Portfolio
 
 Official developer portfolio for **Jay Navadiya**, branded as **JAY.DEV** (`https://jaynavadiya.com`).
 Built with React 18, Vite, React Router DOM, Three.js / React Three Fiber / Drei, Framer Motion, and Lucide React.
