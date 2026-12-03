@@ -194,14 +194,12 @@ export default function Contact() {
         </div>
 
         <form className="contact-form contact-form-modern" onSubmit={handleSubmit} noValidate aria-label="Contact form">
-          <div className={`form-config-banner ${isConfigured ? 'is-ready' : 'is-unconfigured'}`}>
-            <AlertCircle size={15} aria-hidden="true" />
-            <span>
-              {isConfigured
-                ? 'Live Formspree delivery enabled.'
-                : 'Formspree not configured (VITE_FORMSPREE_ENDPOINT missing) — direct Mail App sender is ready.'}
-            </span>
-          </div>
+          {!isConfigured && (
+            <div className="form-config-banner is-unconfigured">
+              <AlertCircle size={15} aria-hidden="true" />
+              <span>Formspree not configured (VITE_FORMSPREE_ENDPOINT missing) — direct Mail App sender is ready.</span>
+            </div>
+          )}
 
           <input
             type="text"
@@ -305,7 +303,7 @@ export default function Contact() {
               className="button button-ghost button-pill-secondary"
               onClick={openMailClient}
             >
-              <Mail size={15} aria-hidden="true" /> Send via Email App ({publicEmail})
+              <Mail size={15} aria-hidden="true" /> Send via Email App
             </button>
           </div>
 
