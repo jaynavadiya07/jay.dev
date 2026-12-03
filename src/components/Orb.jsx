@@ -388,7 +388,12 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
 }
 
 export default function Orb({ paused = false, mode = 'auto' }) {
+  const containerRef = useRef(null)
   const [hovered, setHovered] = useState(false)
+  const [inView, setInView] = useState(true)
+  const [tabVisible, setTabVisible] = useState(
+    typeof document !== 'undefined' ? document.visibilityState !== 'hidden' : true
+  )
   const [fontVersion, setFontVersion] = useState(0)
 
   useEffect(() => {
@@ -399,8 +404,29 @@ export default function Orb({ paused = false, mode = 'auto' }) {
     }
   }, [])
 
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    const onVisibility = () => setTabVisible(document.visibilityState !== 'hidden')
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  const effectivePaused = paused || !inView || !tabVisible
+
   return (
     <div
+      ref={containerRef}
       className={`orb-canvas ${hovered ? 'is-hovered' : ''}`}
       aria-label="Interactive 3D particle and wireframe sculpture morphing into Jay Navadiya"
       onPointerEnter={() => setHovered(true)}
@@ -408,6 +434,7 @@ export default function Orb({ paused = false, mode = 'auto' }) {
     >
       <WebGLErrorBoundary>
         <Canvas
+          frameloop={effectivePaused ? 'demand' : 'always'}
           camera={{ position: [0, 0, 5.2], fov: 42 }}
           dpr={[1, 1.5]}
           gl={{ antialias: true, powerPreference: 'high-performance' }}
@@ -415,9 +442,9 @@ export default function Orb({ paused = false, mode = 'auto' }) {
           <ambientLight intensity={1.15} />
           <pointLight position={[3, 3, 4]} intensity={26} color="#DDE3E8" />
           <pointLight position={[-3, -2, 2]} intensity={16} color="#3A0F34" />
-          <Stars radius={65} depth={28} count={420} factor={2} saturation={0} fade speed={paused ? 0 : 0.35} />
+          <Stars radius={65} depth={28} count={420} factor={2} saturation={0} fade speed={effectivePaused ? 0 : 0.35} />
           <ParticleWireframeScene
-            paused={paused}
+            paused={effectivePaused}
             hovered={hovered}
             mode={mode}
             fontVersion={fontVersion}
