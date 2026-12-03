@@ -3,19 +3,19 @@ import { PROJECTS_DATA, SITE_CONFIG } from '../data/portfolioData'
 
 const pageMeta = {
   '/': [
-    'Jay Navadiya | JAY.DEV — Developer Portfolio',
-    'Official portfolio of Jay Navadiya, a Computer Science and Engineering student and developer. Explore projects, skills, experience, resume, and ways to connect.',
+    'Jay Navadiya',
+    'Official portfolio of Jay Navadiya, a Computer Science and Engineering student and developer. Explore projects, skills, resume, and ways to connect.',
   ],
   '/about': [
-    'About Jay Navadiya | JAY.DEV',
+    'About | Jay Navadiya',
     'Learn about Jay Navadiya, his background in Computer Science, technical interests, and personal journey in software development.',
   ],
   '/projects': [
-    'Projects by Jay Navadiya | JAY.DEV',
+    'Projects | Jay Navadiya',
     'Explore software, web development, and computer science projects by Jay Navadiya.',
   ],
   '/skills': [
-    'Skills & Technologies | Jay Navadiya',
+    'Skills | Jay Navadiya',
     'Programming languages, frameworks, tools, and technologies used by Jay Navadiya.',
   ],
   '/resume': [
@@ -23,7 +23,7 @@ const pageMeta = {
     'View or download the professional resume and profile summary of Jay Navadiya.',
   ],
   '/contact': [
-    'Contact Jay Navadiya | JAY.DEV',
+    'Contact | Jay Navadiya',
     'Get in touch with Jay Navadiya for internships, collaborations, projects, and engineering conversations.',
   ],
 }
@@ -58,7 +58,7 @@ export function usePageSEO(pathname) {
     if (!metaEntry) {
       isNotFound = true
       metaEntry = [
-        'Page Not Found | Jay Navadiya — JAY.DEV',
+        'Page Not Found | Jay Navadiya',
         'The requested page could not be found. Return to the JAY.DEV portfolio homepage.',
       ]
     }
