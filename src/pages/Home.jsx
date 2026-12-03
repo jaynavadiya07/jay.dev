@@ -27,6 +27,7 @@ const TICKER_ITEMS = [
 export default function Home() {
   const prefersReduced = useReducedMotion()
   const [orbPaused, setOrbPaused] = useState(Boolean(prefersReduced))
+  const [orbMode, setOrbMode] = useState(prefersReduced ? 'text' : 'auto')
   const heroRef = useRef(null)
 
   const { scrollYProgress: heroScroll } = useScroll({
@@ -108,24 +109,24 @@ export default function Home() {
           style={prefersReduced ? undefined : { y: orbY, scale: orbScale }}
         >
           <div className="visual-label label-top">
-            GEODESIC WIREFRAME <span>✳</span>
+            PARTICLE WIREFRAME <span>✳</span>
           </div>
 
           <Suspense
             fallback={
-              <div className="orb-skeleton" aria-label="Loading 3D wireframe orb">
+              <div className="orb-skeleton" aria-label="Loading 3D particle wireframe orb">
                 <div className="orb-skeleton-ring" />
-                <span>INITIALIZING WIREFRAME</span>
+                <span>INITIALIZING 3D</span>
               </div>
             }
           >
-            <Orb paused={orbPaused} />
+            <Orb paused={orbPaused} mode={orbMode} />
           </Suspense>
 
           <div className="visual-coordinate">
             DRAG OR HOVER
             <br />
-            TO ROTATE 3D
+            TO INTERACT 3D
           </div>
           <div className="visual-label label-bottom">{SITE_CONFIG.locationLabel}</div>
           <div className="visual-cross cross-one" aria-hidden="true">
@@ -135,16 +136,35 @@ export default function Home() {
             +
           </div>
 
-          <div className="orb-controls orb-controls-minimal">
-            <button
-              type="button"
-              className="orb-ctrl-btn"
-              onClick={() => setOrbPaused((prev) => !prev)}
-              aria-label={orbPaused ? 'Resume wireframe orb animation' : 'Pause wireframe orb animation'}
-            >
-              {orbPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-              <span>{orbPaused ? 'Resume Wireframe' : 'Pause Wireframe'}</span>
-            </button>
+          <div className="orb-controls">
+            <div className="orb-mode-group" role="group" aria-label="3D formation mode">
+              {[
+                ['auto', 'Auto'],
+                ['sphere', 'Sphere'],
+                ['text', 'Jay Navadiya'],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`orb-ctrl-btn ${orbMode === id ? 'is-active' : ''}`}
+                  onClick={() => setOrbMode(id)}
+                  aria-pressed={orbMode === id}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="orb-meta-controls">
+              <button
+                type="button"
+                className="orb-ctrl-btn"
+                onClick={() => setOrbPaused((prev) => !prev)}
+                aria-label={orbPaused ? 'Resume 3D animation' : 'Pause 3D animation'}
+              >
+                {orbPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+                <span>{orbPaused ? 'Resume' : 'Pause'}</span>
+              </button>
+            </div>
           </div>
         </motion.div>
 
