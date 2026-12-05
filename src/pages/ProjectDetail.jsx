@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react'
-import { PageIntro, PlaceholderPanel } from '../components/PageBits'
-import { ScrollParallax } from '../components/Interactions'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { PageIntro } from '../components/PageBits'
+import { Reveal, ScrollParallax, SpotlightCard } from '../components/Interactions'
 import PathFinderSim from '../components/PathFinderSim'
 import { PROJECTS_DATA } from '../data/portfolioData'
 
@@ -18,7 +18,7 @@ export default function ProjectDetail() {
           label="PROJECT NOT FOUND"
           title="Unknown"
           accent="project slot."
-          description={`No project found for "${slug}". Choose one of the six project slots from the Projects page.`}
+          description={`No project found for "${slug}". Choose one of the project slots from the Projects page.`}
         />
         <Link className="button button-primary" to="/projects">
           <ArrowLeft size={16} aria-hidden="true" /> Back to projects
@@ -64,40 +64,75 @@ export default function ProjectDetail() {
           </div>
         </ScrollParallax>
 
-        <div className="detail-facts">
-          <PlaceholderPanel index="01" title="Overview" hint={project.summary} />
-          <PlaceholderPanel index="02" title="Your contribution" hint={project.role} />
-          <PlaceholderPanel index="03" title="Technology" hint="Stack & tools used in this build.">
-            <div className="project-tech-row" style={{ marginTop: 14 }}>
-              {project.technologies.map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
-            </div>
-          </PlaceholderPanel>
+        <div className="detail-spec-grid">
+          <Reveal delay={0.02}>
+            <SpotlightCard className="detail-spec-card">
+              <small>01 / OVERVIEW</small>
+              <h3>Summary</h3>
+              <p>{project.summary}</p>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={0.06}>
+            <SpotlightCard className="detail-spec-card">
+              <small>02 / ROLE &amp; FOCUS</small>
+              <h3>Contribution</h3>
+              <p>{project.role}</p>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <SpotlightCard className="detail-spec-card">
+              <small>03 / TECH STACK</small>
+              <h3>Technologies</h3>
+              <div className="project-tech-row" style={{ marginTop: 12 }}>
+                {project.technologies.map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
+            </SpotlightCard>
+          </Reveal>
         </div>
 
-        <div className="detail-long-placeholder">
-          <h2>
-            Architecture &amp; <em>highlights.</em>
-          </h2>
-          <p>{project.description}</p>
+        <div className="detail-architecture">
+          <div className="detail-arch-header">
+            <small>04 / ENGINEERING BREAKDOWN</small>
+            <h2>
+              Architecture &amp; <em>highlights.</em>
+            </h2>
+          </div>
 
-          <ul className="pillar-list" style={{ marginBottom: 28 }}>
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <div className="detail-arch-grid">
+            <Reveal>
+              <div className="detail-arch-col">
+                <h3>Key Highlights</h3>
+                <ol className="detail-highlight-list">
+                  {project.highlights.map((item, idx) => (
+                    <li key={item}>
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
+                      <p>{item}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Reveal>
 
-          {project.technicalDetails && (
-            <div className="tech-detail-grid">
-              {project.technicalDetails.map((item) => (
-                <div className="tech-detail-card" key={item.label}>
-                  <small>{item.label.toUpperCase()}</small>
-                  <p>{item.detail}</p>
+            {project.technicalDetails && (
+              <Reveal delay={0.08}>
+                <div className="detail-arch-col">
+                  <h3>Technical Implementation</h3>
+                  <div className="detail-tech-list">
+                    {project.technicalDetails.map((item) => (
+                      <div className="detail-tech-row" key={item.label}>
+                        <small>{item.label}</small>
+                        <p>{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ))}
-            </div>
-          )}
+              </Reveal>
+            )}
+          </div>
 
           {project.hasSimulation ? (
             <PathFinderSim />
@@ -105,22 +140,13 @@ export default function ProjectDetail() {
             <div className="detail-image-slot">ADD SCREENSHOTS / ARCHITECTURE DIAGRAMS ＋</div>
           )}
 
-          <div className="detail-links" style={{ marginTop: 28 }}>
-            {project.liveUrl ? (
+          {project.liveUrl && (
+            <div className="detail-links" style={{ marginTop: 28 }}>
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 Live demo <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-            ) : (
-              <span className="detail-link-muted">Live demo: Not available currently</span>
-            )}
-            {project.githubUrl ? (
-              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                <Github size={15} aria-hidden="true" /> Source code <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="detail-link-muted">GitHub: Add githubUrl when ready</span>
-            )}
-          </div>
+            </div>
+          )}
 
           <nav className="detail-pager" aria-label="Project navigation">
             {prevProject ? (
