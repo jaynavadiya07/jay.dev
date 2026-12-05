@@ -223,6 +223,13 @@ export default function Home() {
                     <div className="home-project-thumb">
                       <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
                     </div>
+                  ) : project.status ? (
+                    <div className="home-project-thumb home-project-branded">
+                      <div className="project-branded-art">
+                        <small>{project.status.toUpperCase()}</small>
+                        <strong>{project.title}</strong>
+                      </div>
+                    </div>
                   ) : (
                     <div className="placeholder-mark" aria-hidden="true">
                       ＋

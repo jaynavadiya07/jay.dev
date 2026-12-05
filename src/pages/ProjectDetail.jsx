@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react'
 import { PageIntro } from '../components/PageBits'
 import { Reveal, ScrollParallax, SpotlightCard } from '../components/Interactions'
 import PathFinderSim from '../components/PathFinderSim'
@@ -54,6 +54,11 @@ export default function ProjectDetail() {
           <div className="detail-hero-placeholder">
             {project.image ? (
               <img src={project.image} alt={`${project.title} hardware prototype`} className="detail-cover-img" />
+            ) : project.status ? (
+              <div className="project-branded-art project-branded-hero">
+                <small>{project.number} // {project.status.toUpperCase()}</small>
+                <strong>{project.title}</strong>
+              </div>
             ) : (
               <>
                 <span>PROJECT COVER IMAGE / VIDEO</span>
@@ -140,11 +145,28 @@ export default function ProjectDetail() {
             <div className="detail-image-slot">ADD SCREENSHOTS / ARCHITECTURE DIAGRAMS ＋</div>
           )}
 
-          {project.liveUrl && (
+          {(project.liveUrl || (project.githubUrl && !project.hideRepoInDetail)) && (
             <div className="detail-links" style={{ marginTop: 28 }}>
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                Live demo <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              {project.liveUrl && (
+                <a
+                  className="button button-primary"
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Live Project <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.githubUrl && !project.hideRepoInDetail && (
+                <a
+                  className="button button-ghost"
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={15} aria-hidden="true" /> View on GitHub
+                </a>
+              )}
             </div>
           )}
 

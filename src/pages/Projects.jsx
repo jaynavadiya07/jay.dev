@@ -206,6 +206,11 @@ export default function Projects() {
                             loading="lazy"
                             className="project-slot-img"
                           />
+                        ) : project.status ? (
+                          <div className="project-branded-art">
+                            <small>{project.number} // {project.status.toUpperCase()}</small>
+                            <strong>{project.title}</strong>
+                          </div>
                         ) : (
                           <>
                             <span>PROJECT {project.number}</span>
@@ -311,6 +316,11 @@ export default function Projects() {
                           loading="lazy"
                           className="project-slot-img"
                         />
+                      ) : project.status ? (
+                        <div className="project-branded-art">
+                          <small>{project.number} // {project.status.toUpperCase()}</small>
+                          <strong>{project.title}</strong>
+                        </div>
                       ) : (
                         <>
                           <span>PROJECT {project.number}</span>
