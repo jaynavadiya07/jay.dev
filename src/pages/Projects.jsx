@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, Layers, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, LayoutGrid, Layers, Search } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { PageIntro } from '../components/PageBits'
 import { Reveal, SpotlightCard } from '../components/Interactions'
@@ -223,10 +223,34 @@ export default function Projects() {
                           <h3>{project.title}</h3>
                           <p>{project.summary}</p>
                           <div className="project-tech-row">
-                            {project.technologies.map((tech) => (
+                            {project.technologies.slice(0, 4).map((tech) => (
                               <span key={tech}>{tech}</span>
                             ))}
                           </div>
+                          {(project.githubUrl || project.liveUrl) && (
+                            <div className="project-card-actions">
+                              {project.githubUrl && (
+                                <a
+                                  href={project.githubUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <Github size={13} aria-hidden="true" /> GitHub
+                                </a>
+                              )}
+                              {project.liveUrl && (
+                                <a
+                                  href={project.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  Live Demo <ArrowUpRight size={13} aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+                          )}
                         </div>
                         <ArrowUpRight aria-hidden="true" />
                       </div>
@@ -300,10 +324,34 @@ export default function Projects() {
                         <h3>{project.title}</h3>
                         <p>{project.summary}</p>
                         <div className="project-tech-row">
-                          {project.technologies.map((tech) => (
+                          {project.technologies.slice(0, 4).map((tech) => (
                             <span key={tech}>{tech}</span>
                           ))}
                         </div>
+                        {(project.githubUrl || project.liveUrl) && (
+                          <div className="project-card-actions">
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <Github size={13} aria-hidden="true" /> GitHub
+                              </a>
+                            )}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                Live Demo <ArrowUpRight size={13} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
                       <ArrowUpRight aria-hidden="true" />
                     </div>

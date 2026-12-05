@@ -108,23 +108,43 @@ export const ABOUT_DATA = {
  */
 export const PROJECTS_DATA = [
   {
-    slug: 'project-1',
+    slug: 'pathfinder-bot',
     number: '01',
-    category: 'ADD CATEGORY',
-    title: 'Project one title',
-    summary: 'Write a short project description here.',
+    category: 'Embedded Systems / Robotics',
+    title: 'PathFinder Bot',
+    summary:
+      'Autonomous PID line-following robot built with Arduino Uno, 6-channel IR sensor array, and L298N motor driver.',
     description:
-      'Replace this summary with the full story of Project 01 — what problem it solves, how you built it, and what you learned.',
-    role: 'Add your role and responsibilities',
-    year: '20XX',
-    image: '', // e.g. '/projects/project-1.png'
-    technologies: ['Tech 01', 'Tech 02', 'Tech 03'],
-    highlights: [
-      'Key feature or architectural decision #1',
-      'Key feature or measurable outcome #2',
+      'Developed an autonomous line-following robot using Arduino Uno and an IR sensor array. Implemented a PID-based control algorithm in C/C++ to calculate real-time path corrections and dynamically adjust motor speeds for smooth and accurate line tracking.',
+    role: 'Embedded Systems & PID Control Firmware (C/C++)',
+    year: '2025',
+    image: '/projects/pathfinder-bot.jpg',
+    hasSimulation: true,
+    technologies: [
+      'Arduino Uno',
+      'C / C++',
+      'Arduino IDE',
+      'IR Sensor Array',
+      'PID Control',
+      'L298N Motor Driver',
+      'Embedded Systems',
     ],
-    githubUrl: '', // e.g. 'https://github.com/jaynavadiya07/repo'
-    liveUrl: '', // e.g. 'https://project-demo.vercel.app'
+    highlights: [
+      'Real-time line position detection using six IR sensors.',
+      'PID-based movement correction for smooth curve tracking.',
+      'Independent left and right motor PWM speed control.',
+      'Integral anti-windup clamping accumulated error between -50 and 50.',
+      'Autonomous differential-drive robot architecture with line-loss safety stop.',
+    ],
+    technicalDetails: [
+      { label: 'Weighted sensor calculation', detail: "Calculates the robot's position relative to the line across 6 active IR channels." },
+      { label: 'PID algorithm', detail: 'Computes real-time steering correction using Proportional, Integral, and Derivative terms.' },
+      { label: 'Integral anti-windup', detail: 'Clamps accumulated integral error between -50 and 50 to prevent overshoot.' },
+      { label: 'PWM motor control', detail: 'Independently adjusts left and right DC gear motor speeds via L298N PWM outputs.' },
+      { label: 'Line-loss detection', detail: 'Safely halts both motors when no line is detected beneath the sensor array.' },
+    ],
+    githubUrl: 'https://github.com/fenilfinava/PathFinder-Bot',
+    liveUrl: '',
   },
   {
     slug: 'project-2',

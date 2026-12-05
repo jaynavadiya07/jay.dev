@@ -944,6 +944,85 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .deck-dot.is-active { background: var(--gold); border-color: var(--gold); transform: scale(1.25); }
 .deck-counter { margin-left: 8px; font: 10px var(--mono); color: var(--muted); }
 
+.home-project-thumb {
+  height: 150px;
+  margin: 16px 0 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.home-project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.project-card-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #2b2331;
+}
+.project-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px var(--mono);
+  color: var(--gold);
+}
+.project-card-actions a:hover { text-decoration: underline; }
+
+.tech-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 26px 0 32px;
+}
+.tech-detail-card {
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.tech-detail-card small { font: 9px var(--mono); letter-spacing: .1em; color: var(--gold); }
+.tech-detail-card p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+/* PathFinder Bot PID Simulation */
+.pf-sim {
+  margin: 30px 0;
+  border: 1px solid var(--line);
+  background: #14101a;
+  overflow: hidden;
+}
+.pf-sim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.pf-sim-header small { font: 9px var(--mono); letter-spacing: .12em; color: var(--gold); }
+.pf-sim-header h3 { margin: 4px 0 0; font-size: 16px; font-weight: 500; }
+.pf-sim-controls, .pf-gain-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pf-sim-stage { padding: 14px; background: radial-gradient(circle at center, #3a0f3426, #100D15 72%); }
+.pf-sim-svg { width: 100%; height: auto; display: block; }
+.pf-sim-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.pf-sim-telemetry small { display: block; font: 9px var(--mono); letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+.pf-sim-telemetry span { font: 500 13px var(--mono); color: var(--silver); }
+.pf-sim-telemetry .pf-pwm { color: var(--gold); }
+.pf-ir-leds { display: flex; gap: 6px; align-items: center; height: 18px; }
+.pf-ir-leds span { width: 8px; height: 8px; border-radius: 50%; background: #3b3242; transition: background .1s; }
+.pf-ir-leds span.is-on { background: var(--gold); box-shadow: 0 0 8px #eaaa0099; }
+
+@media (max-width: 720px) {
+  .tech-detail-grid, .pf-sim-telemetry { grid-template-columns: 1fr; }
+}
+
 /* Light Theme Override */
 html[data-theme="light"] {
   --bg: #F6F4F8;

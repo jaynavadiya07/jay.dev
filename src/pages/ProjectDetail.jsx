@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react'
 import { PageIntro, PlaceholderPanel } from '../components/PageBits'
 import { ScrollParallax } from '../components/Interactions'
+import PathFinderSim from '../components/PathFinderSim'
 import { PROJECTS_DATA } from '../data/portfolioData'
 
 export default function ProjectDetail() {
@@ -51,16 +52,16 @@ export default function ProjectDetail() {
       <section className="section-wrap content-section">
         <ScrollParallax offset={22}>
           <div className="detail-hero-placeholder">
-          {project.image ? (
-            <img src={project.image} alt={`${project.title} cover`} className="detail-cover-img" />
-          ) : (
-            <>
-              <span>PROJECT COVER IMAGE / VIDEO</span>
-              <b aria-hidden="true">＋</b>
-              <small>Set project.image in src/data/portfolioData.js</small>
-            </>
-          )}
-        </div>
+            {project.image ? (
+              <img src={project.image} alt={`${project.title} hardware prototype`} className="detail-cover-img" />
+            ) : (
+              <>
+                <span>PROJECT COVER IMAGE / VIDEO</span>
+                <b aria-hidden="true">＋</b>
+                <small>Set project.image in src/data/portfolioData.js</small>
+              </>
+            )}
+          </div>
         </ScrollParallax>
 
         <div className="detail-facts">
@@ -77,26 +78,40 @@ export default function ProjectDetail() {
 
         <div className="detail-long-placeholder">
           <h2>
-            Process &amp; <em>outcome.</em>
+            Architecture &amp; <em>highlights.</em>
           </h2>
-          <p>
-            Add the engineering process, key architectural decisions, challenges, screenshots, outcomes, and learnings here.
-          </p>
-          <ul className="pillar-list" style={{ marginBottom: 24 }}>
+          <p>{project.description}</p>
+
+          <ul className="pillar-list" style={{ marginBottom: 28 }}>
             {project.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
 
-          <div className="detail-image-slot">ADD SCREENSHOTS / ARCHITECTURE DIAGRAMS ＋</div>
+          {project.technicalDetails && (
+            <div className="tech-detail-grid">
+              {project.technicalDetails.map((item) => (
+                <div className="tech-detail-card" key={item.label}>
+                  <small>{item.label.toUpperCase()}</small>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          )}
 
-          <div className="detail-links">
+          {project.hasSimulation ? (
+            <PathFinderSim />
+          ) : (
+            <div className="detail-image-slot">ADD SCREENSHOTS / ARCHITECTURE DIAGRAMS ＋</div>
+          )}
+
+          <div className="detail-links" style={{ marginTop: 28 }}>
             {project.liveUrl ? (
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                 Live demo <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             ) : (
-              <span className="detail-link-muted">Live demo: Add liveUrl when deployed</span>
+              <span className="detail-link-muted">Live demo: Not available currently</span>
             )}
             {project.githubUrl ? (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">

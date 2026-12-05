@@ -219,11 +219,22 @@ export default function Home() {
                     </span>
                     <span>OPEN CASE STUDY ↗</span>
                   </div>
-                  <div className="placeholder-mark" aria-hidden="true">
-                    ＋
-                  </div>
+                  {project.image ? (
+                    <div className="home-project-thumb">
+                      <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                    </div>
+                  ) : (
+                    <div className="placeholder-mark" aria-hidden="true">
+                      ＋
+                    </div>
+                  )}
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
+                  <div className="project-tech-row">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
                 </SpotlightCard>
               </Link>
             </Reveal>
