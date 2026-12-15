@@ -1,6 +1,6 @@
-import { Suspense, lazy, useRef, useState } from 'react'
+import { Suspense, lazy, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Pause, Play } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Eyebrow } from '../components/PageBits'
 import {
@@ -26,8 +26,6 @@ const TICKER_ITEMS = [
 
 export default function Home() {
   const prefersReduced = useReducedMotion()
-  const [orbPaused, setOrbPaused] = useState(Boolean(prefersReduced))
-  const [orbMode, setOrbMode] = useState(prefersReduced ? 'text' : 'auto')
   const heroRef = useRef(null)
 
   const { scrollYProgress: heroScroll } = useScroll({
@@ -120,7 +118,7 @@ export default function Home() {
               </div>
             }
           >
-            <Orb paused={orbPaused} mode={orbMode} />
+            <Orb paused={Boolean(prefersReduced)} mode={prefersReduced ? 'text' : 'auto'} />
           </Suspense>
 
           <div className="visual-coordinate">
@@ -134,37 +132,6 @@ export default function Home() {
           </div>
           <div className="visual-cross cross-two" aria-hidden="true">
             +
-          </div>
-
-          <div className="orb-controls">
-            <div className="orb-mode-group" role="group" aria-label="3D formation mode">
-              {[
-                ['auto', 'Auto'],
-                ['sphere', 'Sphere'],
-                ['text', 'Jay Navadiya'],
-              ].map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={`orb-ctrl-btn ${orbMode === id ? 'is-active' : ''}`}
-                  onClick={() => setOrbMode(id)}
-                  aria-pressed={orbMode === id}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div className="orb-meta-controls">
-              <button
-                type="button"
-                className="orb-ctrl-btn"
-                onClick={() => setOrbPaused((prev) => !prev)}
-                aria-label={orbPaused ? 'Resume 3D animation' : 'Pause 3D animation'}
-              >
-                {orbPaused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-                <span>{orbPaused ? 'Resume' : 'Pause'}</span>
-              </button>
-            </div>
           </div>
         </motion.div>
 

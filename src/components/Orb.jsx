@@ -193,7 +193,7 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05)
 
-    // Determine target morph factor: 0 (Wireframe Sphere) <-> 1 ("JAY NAVADIYA" Particles)
+    // Determine target morph factor: 7s Wireframe Sphere (0) <-> 5s "JAY NAVADIYA" (1) in a 12s loop
     let targetMorph = 0
     if (mode === 'text') {
       targetMorph = 1
@@ -201,11 +201,11 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
       targetMorph = 0
     } else if (!paused) {
       clockAccum.current += dt
-      const cycle = clockAccum.current % 11.0
-      targetMorph = cycle >= 4.2 && cycle <= 9.4 ? 1 : 0
+      const cycle = clockAccum.current % 12.0
+      targetMorph = cycle >= 7.0 ? 1 : 0
     }
 
-    morphLinearRef.current = damp(morphLinearRef.current, targetMorph, 3.2, dt)
+    morphLinearRef.current = damp(morphLinearRef.current, targetMorph, 2.6, dt)
     const m = smoothstep(morphLinearRef.current)
     const burstFactor = Math.sin(m * Math.PI) * 0.34
 
@@ -246,6 +246,10 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
         const baseZ = sphere[i3 + 2] * invM + text[i3 + 2] * m + burst[i3 + 2] * burstFactor
 
         const shimmer = paused ? 0 : Math.sin(t * 1.4 + i * 0.12) * 0.011
+        const organicDrift = paused ? 0 : invM * 0.032
+        const driftX = organicDrift ? Math.sin(t * 0.85 + i * 0.37) * organicDrift : 0
+        const driftY = organicDrift ? Math.cos(t * 0.72 + i * 0.53) * organicDrift : 0
+        const driftZ = organicDrift ? Math.sin(t * 0.94 + i * 0.29) * organicDrift : 0
 
         let repelX = 0
         let repelY = 0
@@ -263,9 +267,9 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
           }
         }
 
-        const tx = baseX + shimmer + repelX
-        const ty = baseY + shimmer + repelY
-        const tz = baseZ + repelZ
+        const tx = baseX + shimmer + driftX + repelX
+        const ty = baseY + shimmer + driftY + repelY
+        const tz = baseZ + driftZ + repelZ
 
         const k = 1 - Math.exp(-8.5 * dt)
         posArr[i3] += (tx - posArr[i3]) * k
@@ -281,10 +285,16 @@ function ParticleWireframeScene({ paused = false, hovered = false, mode = 'auto'
       colAttr.needsUpdate = true
 
       if (!paused) {
-        if (m > 0.35) {
-          pointsRef.current.rotation.y = damp(pointsRef.current.rotation.y, 0, 4.5, dt)
+        if (m > 0.25) {
+          // Shortest-angle wrap so text always aligns upright without unwinding multiple turns
+          const wrappedY = Math.atan2(Math.sin(pointsRef.current.rotation.y), Math.cos(pointsRef.current.rotation.y))
+          pointsRef.current.rotation.y = damp(wrappedY, 0, 4.5, dt)
+          pointsRef.current.rotation.x = damp(pointsRef.current.rotation.x, 0, 4.5, dt)
+          pointsRef.current.rotation.z = damp(pointsRef.current.rotation.z, 0, 4.5, dt)
         } else {
-          pointsRef.current.rotation.y += dt * 0.16
+          pointsRef.current.rotation.y += dt * 0.22
+          pointsRef.current.rotation.x = damp(pointsRef.current.rotation.x, Math.sin(t * 0.42) * 0.22, 2.5, dt)
+          pointsRef.current.rotation.z = damp(pointsRef.current.rotation.z, Math.cos(t * 0.31) * 0.12, 2.5, dt)
         }
       }
     }
