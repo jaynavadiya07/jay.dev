@@ -150,7 +150,7 @@ export const PROJECTS_DATA = [
       'Designed and developed a complete full-stack academic management portal for CSPIT, CHARUSAT. Built an integrated platform connecting students and administrators through role-based authentication, student management, campus events, academic timetables, and learning resources.',
     role: 'Individual Full-Stack Design & Development (Core PHP, MySQL, AJAX, JavaScript)',
     year: '2025',
-    image: '/projects/campusly.webp',
+    image: '',
     technologies: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'AJAX', 'PDO', 'Git'],
     highlights: [
       'Student and Admin dashboards with role-based access control.',
@@ -287,7 +287,7 @@ export const PROJECTS_DATA = [
       'An educational computer networks tool built in Python and deployed on Streamlit to calculate and visualize IPv4 datagram fragmentation based on packet size and link MTU.',
     role: 'Solo Developer — Networking Logic & Streamlit UI (Python)',
     year: '2025',
-    image: '/projects/ipv4-simulator.webp',
+    image: '',
     technologies: ['Python', 'Streamlit', 'Computer Networks', 'IPv4', 'Git'],
     highlights: [
       'Calculates exact fragment lengths aligned to 8-byte boundaries.',
