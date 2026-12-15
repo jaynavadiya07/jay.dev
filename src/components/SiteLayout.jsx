@@ -122,6 +122,7 @@ export default function SiteLayout({ children }) {
               type="button"
               className={`util-btn ${soundOn ? 'is-sound-on' : ''}`}
               onClick={toggleSound}
+              aria-pressed={soundOn}
               aria-label={soundOn ? 'Mute instrumental ambient sound' : 'Play instrumental ambient sound'}
               title={soundOn ? 'Instrumental Sound: ON' : 'Instrumental Sound: OFF'}
             >
@@ -151,6 +152,7 @@ export default function SiteLayout({ children }) {
             type="button"
             className={`util-btn ${soundOn ? 'is-sound-on' : ''}`}
             onClick={toggleSound}
+            aria-pressed={soundOn}
             aria-label={soundOn ? 'Mute instrumental ambient sound' : 'Play instrumental ambient sound'}
           >
             {soundOn ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
@@ -180,19 +182,21 @@ export default function SiteLayout({ children }) {
       </main>
 
       <footer className="footer section-wrap">
-        <Link className="brand" to="/">
-          <span className="brand-mark">
-            J<span>.</span>
+        <Link className="brand" to="/" aria-label="JAY.DEV — Jay Navadiya Home">
+          <span className="brand-text">
+            <span className="brand-title">
+              JAY<span className="brand-dot">.</span>DEV
+            </span>
+            <span className="brand-sub">JAY NAVADIYA</span>
           </span>
-          <span>JAY NAVADIYA</span>
         </Link>
-        <div className="footer-nav" aria-label="Footer navigation">
+        <nav className="footer-nav" aria-label="Footer">
           {links.map(([label, path]) => (
             <Link key={path} to={path}>
               {label}
             </Link>
           ))}
-        </div>
+        </nav>
         <span>© {Math.max(2026, new Date().getFullYear())} JAY NAVADIYA · JAY.DEV. ALL RIGHTS RESERVED.</span>
         <div className="footer-links">
           <a

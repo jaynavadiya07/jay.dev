@@ -1349,7 +1349,25 @@ html[data-theme="light"] .nav.nav-open { background: #FFFFFF; }
   .contact-form { padding: 20px 16px; }
 }
 
+.pf-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 9px var(--mono);
+  letter-spacing: .08em;
+  padding: 6px 10px;
+  min-height: 34px;
+  cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.pf-ctrl-btn:hover { color: var(--silver); border-color: var(--gold); }
+.pf-ctrl-btn.is-active { color: #100D15; background: var(--gold); border-color: var(--gold); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .custom-cursor { display: none; }
+  .spin-icon, .scroll-ticker-track, .orb-skeleton-ring { animation: none !important; }
 }

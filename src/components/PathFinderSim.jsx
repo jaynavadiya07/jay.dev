@@ -166,7 +166,7 @@ export default function PathFinderSim() {
               <button
                 key={key}
                 type="button"
-                className={`orb-ctrl-btn ${preset === key ? 'is-active' : ''}`}
+                className={`pf-ctrl-btn ${preset === key ? 'is-active' : ''}`}
                 onClick={() => setPreset(key)}
                 aria-pressed={preset === key}
               >
@@ -176,14 +176,14 @@ export default function PathFinderSim() {
           </div>
           <button
             type="button"
-            className="orb-ctrl-btn"
+            className="pf-ctrl-btn"
             onClick={() => setRunning((r) => !r)}
             aria-label={running ? 'Pause simulation' : 'Play simulation'}
           >
             {running ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
             <span>{running ? 'Pause' : 'Play'}</span>
           </button>
-          <button type="button" className="orb-ctrl-btn" onClick={resetSim} aria-label="Reset simulation">
+          <button type="button" className="pf-ctrl-btn" onClick={resetSim} aria-label="Reset simulation">
             <RotateCcw size={12} aria-hidden="true" />
           </button>
         </div>
