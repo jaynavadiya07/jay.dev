@@ -135,102 +135,8 @@ export const ABOUT_DATA = {
  */
 export const PROJECTS_DATA = [
   {
-    slug: 'campusly',
-    number: '01',
-    category: 'Full-Stack Development',
-    title: 'Campusly',
-    status: 'Completed & Deployed',
-    summary:
-      'Learn. Grow. Belong. — A unified academic portal for CSPIT, CHARUSAT connecting students and administrators in one platform.',
-    problem:
-      'Academic resources, event announcements, and student management at college level are often scattered across separate channels and manual workflows.',
-    solution:
-      'Built an integrated full-stack portal with role-based Student and Admin dashboards, centralized timetables, event registration, and AJAX-driven management backed by a normalized MySQL schema.',
-    description:
-      'Designed and developed a complete full-stack academic management portal for CSPIT, CHARUSAT. Built an integrated platform connecting students and administrators through role-based authentication, student management, campus events, academic timetables, and learning resources.',
-    role: 'Individual Full-Stack Design & Development (Core PHP, MySQL, AJAX, JavaScript)',
-    year: '2025',
-    image: '',
-    technologies: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'AJAX', 'PDO', 'Git'],
-    highlights: [
-      'Student and Admin dashboards with role-based access control.',
-      'AJAX-based student registration and dynamic management.',
-      'Campus event discovery and student registration.',
-      'Academic timetables and centralized study materials.',
-      'Session security, PDO prepared statements, and Bcrypt password hashing.',
-    ],
-    technicalDetails: [
-      { label: '3NF MySQL Schema', detail: 'Normalized relational database design connecting students, admins, events, timetables, and resources.' },
-      { label: 'PDO Prepared Statements', detail: 'Parameterized SQL queries protecting all dynamic CRUD endpoints against SQL injection.' },
-      { label: 'Bcrypt & Role-Based Auth', detail: 'Salted Bcrypt password hashing with session-verified Student and Admin access control.' },
-      { label: 'AJAX Dynamic Operations', detail: 'Asynchronous student management operations for fast updates without full-page reloads.' },
-    ],
-    githubUrl: 'https://github.com/jaynavadiya07/Campusly',
-    liveUrl: 'https://campusly-portal.vercel.app/',
-  },
-  {
-    slug: 'skillpath',
-    number: '02',
-    category: 'AI Applications / Full-Stack',
-    title: 'SkillPath',
-    status: 'Ongoing',
-    summary:
-      'AI-powered interview preparation platform focused on structured technical practice and guided readiness.',
-    problem:
-      'Students preparing for technical interviews often lack structured, role-aligned practice that adapts to their current skill gaps.',
-    solution:
-      'Developing an AI-powered interview preparation web application that organizes preparation tracks and interactive practice flows in one place.',
-    description:
-      'SkillPath is an ongoing AI-powered interview preparation platform aimed at helping Computer Science students practice technical concepts and structure their interview readiness.',
-    role: 'Full-Stack & AI Application Development (In Progress)',
-    year: '2026',
-    image: '',
-    technologies: ['React', 'Tailwind CSS', 'Node.js', 'FastAPI', 'PostgreSQL', 'LLM APIs'],
-    highlights: [
-      'Structured interview preparation workflow tailored for CS undergraduates.',
-      'AI-assisted practice and feedback architecture currently under active development.',
-      'Modular full-stack setup separating UI, API orchestration, and data persistence.',
-    ],
-    technicalDetails: [
-      { label: 'Status', detail: 'Ongoing build — core architecture and AI workflow integration in progress.' },
-      { label: 'Repository & Demo', detail: 'Public repository and live deployment link will be published upon completion.' },
-    ],
-    githubUrl: '',
-    liveUrl: '',
-  },
-  {
-    slug: 'krushisarathi',
-    number: '03',
-    category: 'AgriTech / SIH 2026',
-    title: 'KrushiSarathi',
-    status: 'Prototype · SIH 2026',
-    summary:
-      'Agriculture-focused Smart India Hackathon (SIH) 2026 team project selected at the CHARUSAT university-level round.',
-    problem:
-      'Addressing practical information and workflow gaps in agriculture-focused decision support as part of Smart India Hackathon 2026.',
-    solution:
-      'Collaborating as a team to prototype KrushiSarathi, structuring user-friendly digital workflows tailored to agricultural needs.',
-    description:
-      'KrushiSarathi is an agriculture-focused team project built for Smart India Hackathon (SIH) 2026, selected at the CHARUSAT university-level internal evaluation.',
-    role: 'Team Contributor — Application Architecture & Frontend/System Implementation',
-    year: '2026',
-    image: '',
-    technologies: ['React', 'JavaScript', 'FastAPI', 'Python', 'PostgreSQL'],
-    highlights: [
-      'Selected at the CHARUSAT university-level internal round for SIH 2026.',
-      'Built collaboratively as a team prototype focused on agricultural utility.',
-      'Clear separation between team-wide ideation and individual implementation contributions.',
-    ],
-    technicalDetails: [
-      { label: 'Selection', detail: 'Qualified in the CHARUSAT university-level evaluation for Smart India Hackathon 2026.' },
-      { label: 'Live Preview', detail: 'Deployed and accessible at https://krushisarathi.vercel.app/.' },
-    ],
-    githubUrl: '',
-    liveUrl: 'https://krushisarathi.vercel.app/',
-  },
-  {
     slug: 'pathfinder-bot',
-    number: '04',
+    number: '01',
     category: 'Embedded Systems / Robotics',
     title: 'PathFinder Bot',
     status: 'Completed',
@@ -269,6 +175,100 @@ export const PROJECTS_DATA = [
       { label: 'Line-loss detection', detail: 'Safely halts both motors when no line is detected beneath the sensor array.' },
     ],
     githubUrl: 'https://github.com/fenilfinava/PathFinder-Bot',
+    liveUrl: '',
+  },
+  {
+    slug: 'campusly',
+    number: '02',
+    category: 'Full-Stack Development',
+    title: 'Campusly',
+    status: 'Completed & Deployed',
+    summary:
+      'Learn. Grow. Belong. — A unified academic portal for CSPIT, CHARUSAT connecting students and administrators in one platform.',
+    problem:
+      'Academic resources, event announcements, and student management at college level are often scattered across separate channels and manual workflows.',
+    solution:
+      'Built an integrated full-stack portal with role-based Student and Admin dashboards, centralized timetables, event registration, and AJAX-driven management backed by a normalized MySQL schema.',
+    description:
+      'Designed and developed a complete full-stack academic management portal for CSPIT, CHARUSAT. Built an integrated platform connecting students and administrators through role-based authentication, student management, campus events, academic timetables, and learning resources.',
+    role: 'Individual Full-Stack Design & Development (Core PHP, MySQL, AJAX, JavaScript)',
+    year: '2025',
+    image: '',
+    technologies: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'AJAX', 'PDO', 'Git'],
+    highlights: [
+      'Student and Admin dashboards with role-based access control.',
+      'AJAX-based student registration and dynamic management.',
+      'Campus event discovery and student registration.',
+      'Academic timetables and centralized study materials.',
+      'Session security, PDO prepared statements, and Bcrypt password hashing.',
+    ],
+    technicalDetails: [
+      { label: '3NF MySQL Schema', detail: 'Normalized relational database design connecting students, admins, events, timetables, and resources.' },
+      { label: 'PDO Prepared Statements', detail: 'Parameterized SQL queries protecting all dynamic CRUD endpoints against SQL injection.' },
+      { label: 'Bcrypt & Role-Based Auth', detail: 'Salted Bcrypt password hashing with session-verified Student and Admin access control.' },
+      { label: 'AJAX Dynamic Operations', detail: 'Asynchronous student management operations for fast updates without full-page reloads.' },
+    ],
+    githubUrl: 'https://github.com/jaynavadiya07/Campusly',
+    liveUrl: 'https://campusly-portal.vercel.app/',
+  },
+  {
+    slug: 'krushisarathi',
+    number: '03',
+    category: 'AgriTech / SIH 2026',
+    title: 'KrushiSarathi',
+    status: 'Prototype · SIH 2026',
+    summary:
+      'Agriculture-focused Smart India Hackathon (SIH) 2026 team project selected at the CHARUSAT university-level round.',
+    problem:
+      'Addressing practical information and workflow gaps in agriculture-focused decision support as part of Smart India Hackathon 2026.',
+    solution:
+      'Collaborating as a team to prototype KrushiSarathi, structuring user-friendly digital workflows tailored to agricultural needs.',
+    description:
+      'KrushiSarathi is an agriculture-focused team project built for Smart India Hackathon (SIH) 2026, selected at the CHARUSAT university-level internal evaluation.',
+    role: 'Team Contributor — Application Architecture & Frontend/System Implementation',
+    year: '2026',
+    image: '',
+    technologies: ['React', 'JavaScript', 'FastAPI', 'Python', 'PostgreSQL'],
+    highlights: [
+      'Selected at the CHARUSAT university-level internal round for SIH 2026.',
+      'Built collaboratively as a team prototype focused on agricultural utility.',
+      'Clear separation between team-wide ideation and individual implementation contributions.',
+    ],
+    technicalDetails: [
+      { label: 'Selection', detail: 'Qualified in the CHARUSAT university-level evaluation for Smart India Hackathon 2026.' },
+      { label: 'Live Preview', detail: 'Deployed and accessible at https://krushisarathi.vercel.app/.' },
+    ],
+    githubUrl: '',
+    liveUrl: 'https://krushisarathi.vercel.app/',
+  },
+  {
+    slug: 'skillpath',
+    number: '04',
+    category: 'AI Applications / Full-Stack',
+    title: 'SkillPath',
+    status: 'Ongoing',
+    summary:
+      'AI-powered interview preparation platform focused on structured technical practice and guided readiness.',
+    problem:
+      'Students preparing for technical interviews often lack structured, role-aligned practice that adapts to their current skill gaps.',
+    solution:
+      'Developing an AI-powered interview preparation web application that organizes preparation tracks and interactive practice flows in one place.',
+    description:
+      'SkillPath is an ongoing AI-powered interview preparation platform aimed at helping Computer Science students practice technical concepts and structure their interview readiness.',
+    role: 'Full-Stack & AI Application Development (In Progress)',
+    year: '2026',
+    image: '',
+    technologies: ['React', 'Tailwind CSS', 'Node.js', 'FastAPI', 'PostgreSQL', 'LLM APIs'],
+    highlights: [
+      'Structured interview preparation workflow tailored for CS undergraduates.',
+      'AI-assisted practice and feedback architecture currently under active development.',
+      'Modular full-stack setup separating UI, API orchestration, and data persistence.',
+    ],
+    technicalDetails: [
+      { label: 'Status', detail: 'Ongoing build — core architecture and AI workflow integration in progress.' },
+      { label: 'Repository & Demo', detail: 'Public repository and live deployment link will be published upon completion.' },
+    ],
+    githubUrl: '',
     liveUrl: '',
   },
   {
