@@ -223,10 +223,10 @@ export const PROJECTS_DATA = [
     ],
     technicalDetails: [
       { label: 'Selection', detail: 'Qualified in the CHARUSAT university-level evaluation for Smart India Hackathon 2026.' },
-      { label: 'Project Stage', detail: 'Active prototype — repository and deployment links are not yet publicly released.' },
+      { label: 'Live Preview', detail: 'Deployed and accessible at https://krushisarathi.vercel.app/.' },
     ],
     githubUrl: '',
-    liveUrl: '',
+    liveUrl: 'https://krushisarathi.vercel.app/',
   },
   {
     slug: 'pathfinder-bot',
