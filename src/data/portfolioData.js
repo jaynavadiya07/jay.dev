@@ -390,7 +390,7 @@ export const EXPERIENCE_AND_ACHIEVEMENTS = {
 
 export const RESUME_SUMMARY = {
   profileText:
-    'B.Tech 2nd Year Computer Science & Engineering undergraduate at CHARUSAT (Changa, Gujarat) focused on full-stack web engineering, AI-powered applications, and core CS fundamentals.',
+    'Computer Science & Engineering undergraduate at CHARUSAT (2nd Year) who learns by shipping real software. I build full-stack web applications end to end — pairing clean, responsive interfaces with reliable APIs, relational databases, and practical AI workflows.',
   cards: [
     {
       index: '01',
