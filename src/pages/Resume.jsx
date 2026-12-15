@@ -1,6 +1,6 @@
 import { Download, ExternalLink, FileText, Printer } from 'lucide-react'
-import { PageIntro, Eyebrow, PlaceholderPanel } from '../components/PageBits'
-import { Reveal } from '../components/Interactions'
+import { PageIntro, Eyebrow } from '../components/PageBits'
+import { Reveal, SpotlightCard } from '../components/Interactions'
 import { RESUME_SUMMARY, SITE_CONFIG } from '../data/portfolioData'
 
 export default function Resume() {
@@ -23,12 +23,12 @@ export default function Resume() {
               <FileText size={32} />
             </div>
             <div className="resume-file-copy">
-              <small>{isAvailable ? 'PDF READY FOR DOWNLOAD' : 'RESUME PLACEHOLDER'}</small>
-              <h2>{isAvailable ? 'Jay Navadiya — Resume.pdf' : 'Upload your CV PDF'}</h2>
+              <small>{isAvailable ? 'PDF READY FOR DOWNLOAD' : 'PRINTABLE PROFILE SUMMARY'}</small>
+              <h2>{isAvailable ? 'Jay Navadiya — Resume.pdf' : 'Jay Navadiya — CV Snapshot'}</h2>
               <p>
                 {isAvailable
-                  ? 'Download or open the latest PDF version of my resume.'
-                  : 'Place your PDF at public/Jay-Navadiya-Resume.pdf and set resumeAvailable: true in src/data/portfolioData.js.'}
+                  ? 'Download or preview the latest PDF version of my resume.'
+                  : 'Downloadable PDF is being finalized. Print or save this structured summary as PDF in the meantime.'}
               </p>
             </div>
 
@@ -76,7 +76,14 @@ export default function Resume() {
         <div className="three-placeholder-grid">
           {RESUME_SUMMARY.cards.map((card, idx) => (
             <Reveal key={card.title} delay={idx * 0.06}>
-              <PlaceholderPanel index={card.index} title={card.title} hint={card.hint} />
+              <SpotlightCard className="placeholder-panel">
+                <div className="placeholder-top">
+                  <span>{card.index} / PROFILE</span>
+                  <span>VERIFIED</span>
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.hint}</p>
+              </SpotlightCard>
             </Reveal>
           ))}
         </div>

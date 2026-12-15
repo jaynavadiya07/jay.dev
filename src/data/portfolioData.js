@@ -390,22 +390,22 @@ export const EXPERIENCE_AND_ACHIEVEMENTS = {
 
 export const RESUME_SUMMARY = {
   profileText:
-    'B.Tech 2nd Year Computer Science & Engineering student at CHARUSAT with a strong interest in web development, core programming, and embedded systems. Resume PDF will be added soon.',
+    'B.Tech 2nd Year Computer Science & Engineering undergraduate at CHARUSAT (Changa, Gujarat) focused on full-stack web engineering, AI-powered applications, and core CS fundamentals.',
   cards: [
     {
       index: '01',
       title: 'Education',
-      hint: 'B.Tech in Computer Science & Engineering (2nd Year) — CHARUSAT.',
+      hint: 'B.Tech in Computer Science & Engineering (2nd Year) — Charotar University of Science and Technology (CHARUSAT).',
     },
     {
       index: '02',
-      title: 'Focus Areas',
-      hint: 'Web Development (React, Next.js, Node.js), Data Structures, and Embedded Systems.',
+      title: 'Engineering Stack',
+      hint: 'C, C++, Java, JavaScript, Python, HTML5, CSS3, Tailwind CSS, Node.js, Express.js, FastAPI, PHP, PostgreSQL & Supabase.',
     },
     {
       index: '03',
-      title: 'Highlights',
-      hint: 'Resume PDF & verified project highlights will be updated here soon.',
+      title: 'Hackathons & Projects',
+      hint: 'SIH 2026 University-Level Selection (KrushiSarathi), Odoo HR Hackathon First-Round Selection, Campusly & PathFinder Bot.',
     },
   ],
 }
