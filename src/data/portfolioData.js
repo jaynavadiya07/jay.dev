@@ -244,7 +244,7 @@ export const PROJECTS_DATA = [
       'Developed an autonomous line-following robot using Arduino Uno and an IR sensor array. Implemented a PID-based control algorithm in C/C++ to calculate real-time path corrections and dynamically adjust motor speeds for smooth and accurate line tracking.',
     role: 'Embedded Systems & PID Control Firmware (C/C++)',
     year: '2025',
-    image: '/projects/pathfinder-bot.webp',
+    image: '',
     hasSimulation: true,
     technologies: [
       'Arduino Uno',
