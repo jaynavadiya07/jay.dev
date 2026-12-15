@@ -188,7 +188,7 @@ export default function Home() {
                   </div>
                   {project.image ? (
                     <div className="home-project-thumb">
-                      <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                      <img src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />
                     </div>
                   ) : project.status ? (
                     <div className="home-project-thumb home-project-branded">

@@ -204,6 +204,7 @@ export default function Projects() {
                             src={project.image}
                             alt={`${project.title} preview`}
                             loading="lazy"
+                            decoding="async"
                             className="project-slot-img"
                           />
                         ) : project.status ? (
@@ -325,6 +326,7 @@ export default function Projects() {
                           src={project.image}
                           alt={`${project.title} preview`}
                           loading="lazy"
+                          decoding="async"
                           className="project-slot-img"
                         />
                       ) : project.status ? (

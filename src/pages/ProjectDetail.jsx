@@ -53,7 +53,7 @@ export default function ProjectDetail() {
         <ScrollParallax offset={22}>
           <div className="detail-hero-placeholder">
             {project.image ? (
-              <img src={project.image} alt={`${project.title} hardware prototype`} className="detail-cover-img" />
+              <img src={project.image} alt={`${project.title} preview`} decoding="async" className="detail-cover-img" />
             ) : project.status ? (
               <div className="project-branded-art project-branded-hero">
                 <small>{project.number} // {project.status.toUpperCase()}</small>

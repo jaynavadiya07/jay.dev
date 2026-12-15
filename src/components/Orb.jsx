@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Float, Icosahedron, OrbitControls, Stars, Torus } from '@react-three/drei'
 import * as THREE from 'three'
 
-const PARTICLE_COUNT = 5200
+const PARTICLE_COUNT = typeof window !== 'undefined' && window.innerWidth < 768 ? 3200 : 5200
 
 class WebGLErrorBoundary extends Component {
   constructor(props) {
