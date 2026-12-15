@@ -74,11 +74,40 @@ export default function SiteLayout({ children }) {
       <ScrollProgress />
 
       <header className="header">
-        <Link className="brand" to="/" onClick={() => setOpen(false)}>
-          <span className="brand-mark">
-            J<span>.</span>
+        <Link className="brand" to="/" onClick={() => setOpen(false)} aria-label="JAY.DEV — Jay Navadiya Home">
+          <span className="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle className="brand-orbit" cx="20" cy="20" r="17.5" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 3" />
+              <path
+                className="brand-hex"
+                d="M20 3.5L34.3 11.75V28.25L20 36.5L5.7 28.25V11.75L20 3.5Z"
+                stroke="currentColor"
+                strokeOpacity="0.38"
+                strokeWidth="1.2"
+              />
+              <path
+                className="brand-j"
+                d="M22.5 11.5V23.2C22.5 26.2 20.5 28 17.6 28C15.4 28 13.8 26.8 13.2 25"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M17.5 11.5H25.5"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <circle className="brand-spark" cx="27.5" cy="26.5" r="2.6" fill="var(--gold)" />
+            </svg>
           </span>
-          <span>JAY NAVADIYA</span>
+          <span className="brand-text">
+            <span className="brand-title">
+              JAY<span className="brand-dot">.</span>DEV
+            </span>
+            <span className="brand-sub">JAY NAVADIYA</span>
+          </span>
         </Link>
 
         <nav className={open ? 'nav nav-open' : 'nav'} aria-label="Primary">
