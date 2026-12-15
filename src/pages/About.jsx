@@ -59,7 +59,7 @@ export default function About() {
                   <span className="dossier-letters">
                     JN<span>.</span>
                   </span>
-                  <small>CHANGA, GUJARAT · INDIA</small>
+                  <small>SURAT, GUJARAT · INDIA</small>
                 </div>
 
                 <div className="dossier-tracks">
