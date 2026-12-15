@@ -72,23 +72,31 @@ export default function ProjectDetail() {
         <div className="detail-spec-grid">
           <Reveal delay={0.02}>
             <SpotlightCard className="detail-spec-card">
-              <small>01 / OVERVIEW</small>
-              <h3>Summary</h3>
-              <p>{project.summary}</p>
+              <small>01 / PROBLEM</small>
+              <h3>Problem Solved</h3>
+              <p>{project.problem || project.summary}</p>
             </SpotlightCard>
           </Reveal>
 
-          <Reveal delay={0.06}>
+          <Reveal delay={0.05}>
             <SpotlightCard className="detail-spec-card">
-              <small>02 / ROLE &amp; FOCUS</small>
-              <h3>Contribution</h3>
+              <small>02 / SOLUTION</small>
+              <h3>Solution Implemented</h3>
+              <p>{project.solution || project.description}</p>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <SpotlightCard className="detail-spec-card">
+              <small>03 / CONTRIBUTION</small>
+              <h3>My Role ({project.status || 'Completed'})</h3>
               <p>{project.role}</p>
             </SpotlightCard>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.11}>
             <SpotlightCard className="detail-spec-card">
-              <small>03 / TECH STACK</small>
+              <small>04 / TECH STACK</small>
               <h3>Technologies</h3>
               <div className="project-tech-row" style={{ marginTop: 12 }}>
                 {project.technologies.map((tech) => (
@@ -139,10 +147,12 @@ export default function ProjectDetail() {
             )}
           </div>
 
-          {project.hasSimulation ? (
-            <PathFinderSim />
-          ) : (
-            <div className="detail-image-slot">ADD SCREENSHOTS / ARCHITECTURE DIAGRAMS ＋</div>
+          {project.hasSimulation && <PathFinderSim />}
+
+          {!project.liveUrl && !project.githubUrl && (
+            <div className="detail-image-slot">
+              {project.status || 'In Progress'} — Repository &amp; live deployment links will be published once released.
+            </div>
           )}
 
           {(project.liveUrl || (project.githubUrl && !project.hideRepoInDetail)) && (

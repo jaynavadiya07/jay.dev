@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { AlertCircle, ArrowRight, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react'
+import { AlertCircle, ArrowRight, ArrowUpRight, Check, CheckCircle2, Copy, Github, Linkedin, Loader2, Mail } from 'lucide-react'
 import { PageIntro, Eyebrow } from '../components/PageBits'
 import { SITE_CONFIG } from '../data/portfolioData'
 
@@ -98,10 +98,7 @@ export default function Contact() {
     if (values._gotcha) return
 
     if (!isConfigured) {
-      setStatus({
-        type: 'error',
-        text: 'Automated Formspree delivery is not configured yet (missing VITE_FORMSPREE_ENDPOINT). Use "Send via Email App" below to email jaynavadiya07@gmail.com directly.',
-      })
+      openMailClient()
       return
     }
 
@@ -137,10 +134,18 @@ export default function Contact() {
     }
   }
 
-  const copyEmail = () => {
-    navigator.clipboard?.writeText(publicEmail)
-    setCopiedEmail(true)
-    setTimeout(() => setCopiedEmail(false), 1800)
+  const copyEmail = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText(publicEmail)
+      setCopiedEmail(true)
+      setTimeout(() => setCopiedEmail(false), 1800)
+    } catch {
+      setStatus({
+        type: 'info',
+        text: `Copy unavailable in this browser — email directly at ${publicEmail}.`,
+      })
+    }
   }
 
   return (
@@ -194,12 +199,6 @@ export default function Contact() {
         </div>
 
         <form className="contact-form contact-form-modern" onSubmit={handleSubmit} noValidate aria-label="Contact form">
-          {!isConfigured && (
-            <div className="form-config-banner is-unconfigured">
-              <AlertCircle size={15} aria-hidden="true" />
-              <span>Formspree not configured (VITE_FORMSPREE_ENDPOINT missing) — direct Mail App sender is ready.</span>
-            </div>
-          )}
 
           <input
             type="text"
@@ -289,25 +288,42 @@ export default function Contact() {
           </div>
 
           <div className="contact-submit-stack">
-            <button
-              className="button button-pill-primary"
-              type="submit"
-              disabled={status.type === 'submitting'}
-            >
-              {status.type === 'submitting' ? 'Sending...' : 'Send Message'}{' '}
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
+            {isConfigured ? (
+              <>
+                <button
+                  className="button button-pill-primary"
+                  type="submit"
+                  disabled={status.type === 'submitting'}
+                >
+                  {status.type === 'submitting' ? (
+                    <>
+                      <Loader2 size={16} className="spin-icon" aria-hidden="true" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      Send Message <ArrowRight size={16} aria-hidden="true" />
+                    </>
+                  )}
+                </button>
 
-            <button
-              type="button"
-              className="button button-ghost button-pill-secondary"
-              onClick={openMailClient}
-            >
-              <Mail size={15} aria-hidden="true" /> Send via Email App
-            </button>
+                <button
+                  type="button"
+                  className="button button-ghost button-pill-secondary"
+                  onClick={openMailClient}
+                >
+                  <Mail size={15} aria-hidden="true" /> Send via Email App
+                </button>
+              </>
+            ) : (
+              <button className="button button-pill-primary" type="submit">
+                <Mail size={15} aria-hidden="true" /> Send via Email App
+              </button>
+            )}
           </div>
 
           <div role="status" aria-live="polite" className={`form-status form-status-${status.type}`}>
+            {status.type === 'success' && <CheckCircle2 size={15} aria-hidden="true" style={{ marginRight: 6, verticalAlign: '-2px' }} />}
+            {status.type === 'error' && <AlertCircle size={15} aria-hidden="true" style={{ marginRight: 6, verticalAlign: '-2px' }} />}
             {status.text}
           </div>
         </form>

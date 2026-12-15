@@ -1,25 +1,25 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Code2, Cpu, Layers, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Code2, Cpu, GraduationCap, Layers, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PageIntro, Eyebrow, PlaceholderPanel, CTA } from '../components/PageBits'
+import { PageIntro, Eyebrow, CTA } from '../components/PageBits'
 import { Reveal, ScrollDivider, ScrollParallax, ScrollTicker, SpotlightCard } from '../components/Interactions'
-import { ABOUT_DATA, SITE_CONFIG } from '../data/portfolioData'
+import { ABOUT_DATA, EXPERIENCE_AND_ACHIEVEMENTS, SITE_CONFIG } from '../data/portfolioData'
 
 const ABOUT_TICKER = [
   'JAY NAVADIYA',
-  'COMPUTER SCIENCE & ENGINEERING',
   'CHARUSAT CSE',
-  'PROBLEM SOLVING',
-  'INTERACTIVE WEB',
+  'FULL-STACK ENGINEERING',
+  'AI APPLICATIONS',
+  'EMBEDDED SYSTEMS',
   'JAY.DEV',
 ]
 
 const MODE_ICONS = {
-  builder: Layers,
+  fullstack: Layers,
+  ai: Sparkles,
   systems: Cpu,
-  craft: Sparkles,
-  learner: Code2,
+  craft: Code2,
 }
 
 export default function About() {
@@ -45,11 +45,34 @@ export default function About() {
         <div className="about-feature">
           <ScrollParallax offset={24}>
             <Reveal>
-              <div className="about-photo-placeholder" role="img" aria-label="Profile portrait placeholder">
-                <span>YOUR PHOTO / VISUAL</span>
-                <b aria-hidden="true">＋</b>
-                <small>Place your portrait in /public and replace this slot</small>
-              </div>
+              <SpotlightCard className="about-dossier-card">
+                <div className="dossier-top">
+                  <span className="dossier-badge">
+                    <GraduationCap size={14} aria-hidden="true" />
+                    CHARUSAT · B.TECH CSE
+                  </span>
+                  <span className="dossier-year">2ND YEAR</span>
+                </div>
+
+                <div className="dossier-monogram" aria-hidden="true">
+                  <div className="dossier-grid-lines" />
+                  <span className="dossier-letters">
+                    JN<span>.</span>
+                  </span>
+                  <small>CHANGA, GUJARAT · INDIA</small>
+                </div>
+
+                <div className="dossier-tracks">
+                  <div>
+                    <small>PRIMARY TRACK</small>
+                    <strong>Full-Stack Engineering</strong>
+                  </div>
+                  <div>
+                    <small>EXPLORING</small>
+                    <strong>AI Applications</strong>
+                  </div>
+                </div>
+              </SpotlightCard>
             </Reveal>
           </ScrollParallax>
 
@@ -69,20 +92,20 @@ export default function About() {
 
               <div className="about-spec-card">
                 <div>
-                  <small>EDUCATION</small>
-                  <span>B.Tech 2nd Year · CSE</span>
+                  <small>DEGREE</small>
+                  <span>B.Tech · CSE (2nd Year)</span>
                 </div>
                 <div>
                   <small>UNIVERSITY</small>
-                  <span>CHARUSAT</span>
+                  <span>CHARUSAT, Changa</span>
+                </div>
+                <div>
+                  <small>FOCUS</small>
+                  <span>Full-Stack · AI Apps</span>
                 </div>
                 <div>
                   <small>STATUS</small>
                   <span className="spec-gold">{SITE_CONFIG.availabilityText}</span>
-                </div>
-                <div>
-                  <small>FOCUS</small>
-                  <span>Web · DSA · Embedded</span>
                 </div>
               </div>
 
@@ -148,6 +171,30 @@ export default function About() {
           </div>
         </div>
 
+        <ScrollDivider />
+
+        <div className="about-journey-section">
+          <div className="section-heading-row" style={{ marginBottom: 24 }}>
+            <Eyebrow number="C">LEARNING &amp; DEVELOPMENT JOURNEY</Eyebrow>
+            <span className="focus-hint">YEAR 01 → NOW</span>
+          </div>
+
+          <div className="about-journey-grid">
+            {ABOUT_DATA.journey.map((step, idx) => (
+              <Reveal key={step.phase} delay={idx * 0.08}>
+                <SpotlightCard className="journey-card">
+                  <div className="journey-card-head">
+                    <span className="journey-phase">{step.phase}</span>
+                    <small>{step.period}</small>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p className="muted">{step.detail}</p>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
         <div className="about-explorer">
           <div className="filter-bar" role="tablist" aria-label="About sections">
             {ABOUT_DATA.pillars.map((pillar) => {
@@ -187,12 +234,36 @@ export default function About() {
           </div>
         </div>
 
-        <div className="three-placeholder-grid">
-          {ABOUT_DATA.pillars.map((pillar, idx) => (
-            <Reveal key={pillar.id} delay={idx * 0.06}>
-              <PlaceholderPanel index={pillar.index} title={pillar.title} hint={pillar.hint} />
-            </Reveal>
-          ))}
+        <ScrollDivider />
+
+        <div className="about-experience-section">
+          <div className="section-heading-row" style={{ marginBottom: 14 }}>
+            <Eyebrow number="D">EXPERIENCE &amp; ACHIEVEMENTS</Eyebrow>
+            <span className="focus-hint">ACADEMIC &amp; HACKATHONS</span>
+          </div>
+          <p className="muted" style={{ maxWidth: 680, marginBottom: 32 }}>
+            {EXPERIENCE_AND_ACHIEVEMENTS.professionalNote}
+          </p>
+
+          <div className="experience-timeline">
+            {EXPERIENCE_AND_ACHIEVEMENTS.entries.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 0.06}>
+                <div className="experience-row">
+                  <span className="experience-node" aria-hidden="true" />
+                  <div className="experience-date">{item.date}</div>
+                  <div className="experience-entry">
+                    <small>{item.type}</small>
+                    <h3>{item.title}</h3>
+                    <div className="experience-org">{item.org}</div>
+                    <p>{item.description}</p>
+                    <p className="experience-contrib">
+                      <strong>Contribution:</strong> {item.contribution}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>

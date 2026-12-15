@@ -306,7 +306,18 @@ export default function Projects() {
           <div className="project-placeholder-grid">
             {filtered.map((project, idx) => (
               <Reveal key={project.slug} delay={idx * 0.05}>
-                <Link className="project-slot" to={`/projects/${project.slug}`}>
+                <article
+                  className="project-slot"
+                  role="link"
+                  tabIndex={0}
+                  onClick={() => navigate(`/projects/${project.slug}`)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      navigate(`/projects/${project.slug}`)
+                    }
+                  }}
+                >
                   <SpotlightCard className="project-slot-inner">
                     <div className="project-slot-art">
                       {project.image ? (
@@ -366,7 +377,7 @@ export default function Projects() {
                       <ArrowUpRight aria-hidden="true" />
                     </div>
                   </SpotlightCard>
-                </Link>
+                </article>
               </Reveal>
             ))}
           </div>

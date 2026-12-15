@@ -1,6 +1,6 @@
 import { Suspense, lazy, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight, Github, Linkedin } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Github, Linkedin } from 'lucide-react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Eyebrow } from '../components/PageBits'
 import {
@@ -33,10 +33,10 @@ export default function Home() {
     offset: ['start start', 'end start'],
   })
 
-  const copyY = useTransform(heroScroll, [0, 1], [0, 64])
-  const copyOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.25])
-  const orbY = useTransform(heroScroll, [0, 1], [0, -48])
-  const orbScale = useTransform(heroScroll, [0, 1], [1, 0.88])
+  const copyY = useTransform(heroScroll, [0, 1], [0, 36])
+  const copyOpacity = useTransform(heroScroll, [0, 0.9], [1, 0.35])
+  const orbY = useTransform(heroScroll, [0, 1], [0, -28])
+  const orbScale = useTransform(heroScroll, [0, 1], [1, 0.92])
 
   const featuredProjects = PROJECTS_DATA.slice(0, 2)
 
@@ -58,35 +58,45 @@ export default function Home() {
           </motion.div>
 
           <motion.h1
-            initial={prefersReduced ? false : { opacity: 0, y: 26 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            Ideas into
+            Jay
             <br />
-            <span className="accent-word">digital</span>
+            <span className="accent-word">Navadiya</span>
             <br />
-            <span className="outline-word">experiences.</span>
+            <span className="outline-word">builds web &amp; AI.</span>
           </motion.h1>
+
+          <p className="hero-role">
+            Computer Science Undergraduate | Full-Stack Developer | AI-Powered Applications
+          </p>
 
           <motion.p
             className="hero-intro"
             initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
+            transition={{ delay: 0.12, duration: 0.4 }}
           >
-            Hey, I&apos;m <strong>Jay Navadiya</strong> — a B.Tech 2nd Year Computer Science &amp; Engineering student at <strong>CHARUSAT</strong>. Curious, hands-on, and enthusiastic about building across web, software, and embedded systems.
+            B.Tech CSE undergraduate at <strong>CHARUSAT</strong> building full-stack web software, AI-powered applications, and reliable systems.
           </motion.p>
 
           <div className="hero-actions">
             <Magnetic>
               <Link className="button button-primary" to="/projects">
-                Explore my work <ArrowUpRight size={16} aria-hidden="true" />
+                View Projects <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </Magnetic>
-            <Link className="text-link" to="/about">
-              Get to know me <ArrowDown size={15} aria-hidden="true" />
-            </Link>
+            {SITE_CONFIG.resumeAvailable ? (
+              <a className="button button-ghost" href={SITE_CONFIG.resumeFilePath} download>
+                <Download size={15} aria-hidden="true" /> Download Resume
+              </a>
+            ) : (
+              <Link className="button button-ghost" to="/resume">
+                <FileText size={15} aria-hidden="true" /> Download Resume
+              </Link>
+            )}
           </div>
 
           <div className="hero-social">
@@ -162,7 +172,7 @@ export default function Home() {
         <div className="section-heading-row">
           <Eyebrow number="02">SELECTED WORK</Eyebrow>
           <Link className="under-link" to="/projects">
-            All 6 projects <ArrowUpRight size={15} aria-hidden="true" />
+            All {PROJECTS_DATA.length} projects <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
         <div className="home-placeholder-grid">

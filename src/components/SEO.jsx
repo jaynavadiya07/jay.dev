@@ -3,8 +3,8 @@ import { PROJECTS_DATA, SITE_CONFIG } from '../data/portfolioData'
 
 const pageMeta = {
   '/': [
-    'Jay Navadiya',
-    'Official portfolio of Jay Navadiya, a Computer Science and Engineering student and developer. Explore projects, skills, resume, and ways to connect.',
+    'Jay Navadiya | JAY.DEV — Full-Stack & AI Developer',
+    'Official portfolio of Jay Navadiya (JAY.DEV) — Computer Science undergraduate at CHARUSAT and full-stack developer building web software and AI-powered applications.',
   ],
   '/about': [
     'About | Jay Navadiya',
@@ -44,6 +44,8 @@ export function usePageSEO(pathname) {
     let metaEntry = pageMeta[normalizedPath]
     let isNotFound = false
 
+    let imageUrl = `${SITE_CONFIG.domain}/og-image.svg`
+
     if (!metaEntry && normalizedPath.startsWith('/projects/')) {
       const slug = normalizedPath.replace('/projects/', '')
       const project = PROJECTS_DATA.find((item) => item.slug === slug)
@@ -52,6 +54,9 @@ export function usePageSEO(pathname) {
           `${project.title} | Projects — Jay Navadiya`,
           project.summary || `Case study and technical details for ${project.title} by Jay Navadiya.`,
         ]
+        if (project.image) {
+          imageUrl = `${SITE_CONFIG.domain}${project.image}`
+        }
       }
     }
 
@@ -77,8 +82,10 @@ export function usePageSEO(pathname) {
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', title)
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description)
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
+    setMetaTag('meta[property="og:image"]', 'property', 'og:image', imageUrl)
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title)
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description)
+    setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl)
 
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) {
