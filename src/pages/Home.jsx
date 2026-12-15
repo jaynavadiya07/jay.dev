@@ -144,7 +144,7 @@ export default function Home() {
               the <span>starting point.</span>
             </h2>
             <p className="home-intro-sub">
-              I believe good digital work sits at the intersection of clear thinking, useful technology, and expressive design. Press <kbd>⌘K</kbd> anywhere to navigate.
+              I believe good digital work sits at the intersection of clear thinking, useful technology, and expressive design.
             </p>
             <Link className="under-link" to="/about">
               More about me <ArrowUpRight size={15} aria-hidden="true" />

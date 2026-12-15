@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
-  Command,
   Github,
   Linkedin,
   Mail,
@@ -14,7 +13,6 @@ import {
   X,
 } from 'lucide-react'
 import { CustomCursor, ScrollProgress } from './Interactions'
-import CommandPalette from './CommandPalette'
 import { SITE_CONFIG } from '../data/portfolioData'
 import { soundEngine } from '../utils/soundEngine'
 
@@ -28,7 +26,6 @@ const links = [
 
 export default function SiteLayout({ children }) {
   const [open, setOpen] = useState(false)
-  const [cmdOpen, setCmdOpen] = useState(false)
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
     return window.localStorage.getItem('jaydev-theme') || 'dark'
@@ -47,10 +44,7 @@ export default function SiteLayout({ children }) {
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        setCmdOpen((prev) => !prev)
-      } else if (e.key === 'Escape' && open) {
+      if (e.key === 'Escape' && open) {
         setOpen(false)
       }
     }
@@ -116,19 +110,6 @@ export default function SiteLayout({ children }) {
               {theme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
               <span className="util-label">{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
             </button>
-
-            <button
-              type="button"
-              className="cmd-trigger"
-              onClick={() => {
-                setOpen(false)
-                setCmdOpen(true)
-              }}
-              aria-label="Open command palette"
-            >
-              <Command size={13} aria-hidden="true" />
-              <span>K</span>
-            </button>
           </div>
 
           <Link className="nav-cta" to="/contact" onClick={() => setOpen(false)}>
@@ -152,14 +133,6 @@ export default function SiteLayout({ children }) {
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
             {theme === 'dark' ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            className="cmd-trigger mobile-cmd-trigger"
-            onClick={() => setCmdOpen(true)}
-            aria-label="Open command palette"
-          >
-            <Command size={14} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -220,15 +193,6 @@ export default function SiteLayout({ children }) {
           )}
         </div>
       </footer>
-
-      <CommandPalette
-        open={cmdOpen}
-        onClose={() => setCmdOpen(false)}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        soundOn={soundOn}
-        onToggleSound={toggleSound}
-      />
     </div>
   )
 }
