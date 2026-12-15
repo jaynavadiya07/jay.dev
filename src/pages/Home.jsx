@@ -106,10 +106,6 @@ export default function Home() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           style={prefersReduced ? undefined : { y: orbY, scale: orbScale }}
         >
-          <div className="visual-label label-top">
-            PARTICLE WIREFRAME <span>✳</span>
-          </div>
-
           <Suspense
             fallback={
               <div className="orb-skeleton" aria-label="Loading 3D particle wireframe orb">
@@ -121,12 +117,6 @@ export default function Home() {
             <Orb paused={Boolean(prefersReduced)} mode={prefersReduced ? 'text' : 'auto'} />
           </Suspense>
 
-          <div className="visual-coordinate">
-            DRAG OR HOVER
-            <br />
-            TO INTERACT 3D
-          </div>
-          <div className="visual-label label-bottom">{SITE_CONFIG.locationLabel}</div>
           <div className="visual-cross cross-one" aria-hidden="true">
             +
           </div>
