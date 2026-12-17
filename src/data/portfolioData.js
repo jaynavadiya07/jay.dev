@@ -192,7 +192,7 @@ export const PROJECTS_DATA = [
     description:
       'Designed and developed a complete full-stack academic management portal for CSPIT, CHARUSAT. Built an integrated platform connecting students and administrators through role-based authentication, student management, campus events, academic timetables, and learning resources.',
     role: 'Individual Full-Stack Design & Development (Core PHP, MySQL, AJAX, JavaScript)',
-    year: '2025',
+    year: '2026',
     image: '',
     technologies: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3', 'AJAX', 'PDO', 'Git'],
     highlights: [
@@ -367,7 +367,7 @@ export const EXPERIENCE_AND_ACHIEVEMENTS = {
     },
     {
       id: 'campusly-academic',
-      date: '2025',
+      date: '2026',
       type: 'ACADEMIC PROJECT · COMPLETED',
       title: 'Campusly — Full-Stack Campus Management Portal',
       org: 'CSPIT, CHARUSAT',
